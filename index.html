@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+</head>
+<body>
+    <h1>Notes Storage</h1>
+
+    <form id="form">
+    <input type="text" id="input" placeholder="Enter your note here">
+    <input type="submit" id="press" value="Save Note">
+    </form>
+
+
+    <script>
+        const input=document.getElementById('input')
+        inputfield=JSON.parse(localStorage.getItem('inputfield'))||[]
+        const inputform=document.getElementById('form')
+        const output=document.getElementById('output')
+
+        
+        
+        inputform.addEventListener('submit',(e)=>{
+            e.preventDefault()
+            if (input == ""){
+                alert('Please enter a valid note!')
+            }
+            else{
+                inputfield.push(input);
+                localStorage.setItem('input',JSON.stringify(input.value))
+            }
+            displayNotes()
+        })
+        function displayNotes(){
+            const input=document.getElementById('input')
+            input.value='';
+
+            inputfield.forEach(input => {
+                const list=document.createElement('ul')
+                const item=document.createElement('li')
+                item.value=`<input type="text" value="${input.item}" readonly >`;
+                list.appendChild(item)
+                displayNotes()
+            })
+        }
+        displayNotes()
+    </script>
+</body>
+</html>
